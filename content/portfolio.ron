@@ -86,6 +86,7 @@
                         ru: "Приложение для пар на iOS, Android и в вебе из одной кодовой базы Expo.",
                     ),
                     points: [
+                        (en: "Published on the App Store and Google Play under my studio, Bibazavr.", ru: "Опубликовано в App Store и Google Play от моей студии Bibazavr."),
                         (en: "Firebase backend with security rules covered by emulator tests; Google and Apple sign-in.", ru: "Бэкенд на Firebase: правила безопасности покрыты тестами на эмуляторе; вход через Google и Apple."),
                         (en: "Lingui i18n, push notifications, device calendar sync.", ru: "Локализация на Lingui, push-уведомления, синхронизация с календарём устройства."),
                         (en: "Maestro E2E suites; OTA updates via EAS.", ru: "E2E-тесты на Maestro; OTA-обновления через EAS."),
@@ -363,7 +364,8 @@
             ],
             web: "https://bibalove.expo.app",
             studio: "https://bibazavr.fyi",
-            status: (en: "App Store and Google Play: coming soon", ru: "App Store и Google Play: скоро"),
+            app_store: "https://apps.apple.com/app/id6824631820",
+            google_play: "https://play.google.com/store/apps/details?id=com.bibazavr.bibalove",
         ),
     ],
 
