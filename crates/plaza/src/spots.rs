@@ -289,12 +289,12 @@ impl Builder<'_, '_, '_> {
 
     /// A purple pad `size` (x, z) across with its label on it. Rolling onto
     /// it offers to open `url`.
-    fn link(&mut self, url: String, label: Text, at: Vec2, size: Vec2) {
+    fn link(&mut self, url: impl Into<Text>, label: Text, at: Vec2, size: Vec2) {
         let style = Style::new(0.3).width(size.x - 0.5).fit().middle();
         let plate = self.meshes.add(Plane3d::new(Vec3::Y, size / 2.0));
         self.commands.spawn((
             LinkPad {
-                url,
+                url: url.into(),
                 label: label.clone(),
             },
             Mesh3d(plate),
@@ -714,8 +714,9 @@ fn spawn(
         Vec2::new(-21.9, 19.4),
         Vec2::new(2.6, 1.2),
     );
+    // Each language's own CV.
     b.link(
-        format!("/{}", p.site.cv),
+        p.site.cv.map(|path| format!("/{path}")),
         p.ui.download_cv.clone(),
         Vec2::new(-18.6, 19.4),
         Vec2::new(3.4, 1.2),
@@ -844,7 +845,7 @@ fn spawn(
     if let Some(telegram) = p.identity.link(LinkKind::Telegram) {
         b.commands.spawn((
             LinkPad {
-                url: telegram.url.to_string(),
+                url: telegram.url.to_string().into(),
                 label: telegram.label.clone(),
             },
             Transform::from_translation(sticker),

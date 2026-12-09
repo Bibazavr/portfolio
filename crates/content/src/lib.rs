@@ -68,6 +68,23 @@ impl Text {
             (Text::Translated { ru, .. }, Lang::Ru) => ru,
         }
     }
+
+    /// The same text with `f` applied in every language.
+    pub fn map(&self, f: impl Fn(&str) -> String) -> Text {
+        match self {
+            Text::Same(s) => Text::Same(f(s)),
+            Text::Translated { en, ru } => Text::Translated {
+                en: f(en),
+                ru: f(ru),
+            },
+        }
+    }
+}
+
+impl From<String> for Text {
+    fn from(s: String) -> Self {
+        Text::Same(s)
+    }
 }
 
 #[derive(Deserialize)]

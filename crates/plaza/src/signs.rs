@@ -42,11 +42,11 @@ pub struct Letters {
 #[derive(Component)]
 struct Letter(Transform);
 
-/// A sensor that offers to open `url` while the skater is on it. With a
-/// mesh, it is a plate that lights up then.
+/// A sensor that offers to open `url` while the skater is on it, in the
+/// plaza's language. With a mesh, it is a plate that lights up then.
 #[derive(Component)]
 pub struct LinkPad {
-    pub url: String,
+    pub url: Text,
     pub label: Text,
 }
 
@@ -227,7 +227,7 @@ fn track_pads(
     }
     *offered = active;
     match active.and_then(|pad| pads.get(pad).ok()) {
-        Some((pad, _)) => bridge::link(&pad.url, pad.label.get(lang.0)),
+        Some((pad, _)) => bridge::link(pad.url.get(lang.0), pad.label.get(lang.0)),
         None => bridge::unlink(),
     }
 }
