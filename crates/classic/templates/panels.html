@@ -128,6 +128,12 @@
 		{%- endfor %}
 	</ul>
 	<ul class="links">
+		{%- if let Some(url) = app.app_store %}
+		<li><a href="{{ url }}" target="_blank" rel="noopener">App Store</a></li>
+		{%- endif %}
+		{%- if let Some(url) = app.google_play %}
+		<li><a href="{{ url }}" target="_blank" rel="noopener">Google Play</a></li>
+		{%- endif %}
 		<li><a href="{{ app.web }}" target="_blank" rel="noopener">{{ self.t(p.ui.open_web) }}</a></li>
 		<li><a href="{{ app.studio }}" target="_blank" rel="noopener">{{ self.t(p.ui.studio_page) }}</a></li>
 	</ul>

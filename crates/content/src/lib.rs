@@ -315,6 +315,10 @@ pub struct App {
     pub features: Vec<Text>,
     pub web: Url,
     pub studio: Url,
+    /// App Store listing, once the app is published there.
+    pub app_store: Option<Url>,
+    /// Google Play listing, once the app is published there.
+    pub google_play: Option<Url>,
     /// Availability note, e.g. while the app isn't in the stores yet.
     pub status: Option<Text>,
 }
