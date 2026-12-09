@@ -205,7 +205,13 @@
 							{%- endfor %}
 						</ul>
 						<div class="actions">
-							<a class="btn primary" href="{{ app.web }}">{{ self.t(p.ui.open_web) }}</a>
+							{%- if let Some(url) = app.app_store %}
+							<a class="btn primary" href="{{ url }}">{{ self.t(p.ui.app_store) }}</a>
+							{%- endif %}
+							{%- if let Some(url) = app.google_play %}
+							<a class="btn primary" href="{{ url }}">{{ self.t(p.ui.google_play) }}</a>
+							{%- endif %}
+							<a class="btn secondary" href="{{ app.web }}">{{ self.t(p.ui.open_web) }}</a>
 							<a class="btn secondary" href="{{ app.studio }}">{{ self.t(p.ui.studio_page) }}</a>
 						</div>
 						{%- if let Some(status) = app.status %}

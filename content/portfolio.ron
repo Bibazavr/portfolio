@@ -7,7 +7,8 @@
 (
     site: (
         url: "https://me.bibazavr.fyi",
-        cv: "cv/kirill-lebedev-cv.pdf",
+        // Printed from this file with `cargo run -p classic -- --cv`; see the README.
+        cv: (en: "cv/kirill-lebedev-cv.pdf", ru: "cv/kirill-lebedev-cv-ru.pdf"),
         // Social preview, relative to the site root (1200×630). Rendered with
         // `cargo run -p plaza -- --og-image`; see the README.
         og_image: "og.jpg",
@@ -79,13 +80,13 @@
                 (
                     name: "Bibalove",
                     kind: Own,
-                    start: "2026",
-                    end: "2026",
+                    start: "2026-05",
                     summary: (
-                        en: "A couples app for iOS, Android and web from one Expo codebase.",
-                        ru: "Приложение для пар на iOS, Android и в вебе из одной кодовой базы Expo.",
+                        en: "A couples app for iOS, Android and web from one Expo codebase, live on the App Store and Google Play.",
+                        ru: "Приложение для пар на iOS, Android и в вебе из одной кодовой базы Expo; опубликовано в App Store и Google Play.",
                     ),
                     points: [
+                        (en: "Took it from the first commit to release in both stores on my own: store listings, screenshots and the App Store review.", ru: "Сам довёл от первого коммита до релиза в обоих магазинах: страницы приложения, скриншоты и ревью App Store."),
                         (en: "Firebase backend with security rules covered by emulator tests; Google and Apple sign-in.", ru: "Бэкенд на Firebase: правила безопасности покрыты тестами на эмуляторе; вход через Google и Apple."),
                         (en: "Lingui i18n, push notifications, device calendar sync.", ru: "Локализация на Lingui, push-уведомления, синхронизация с календарём устройства."),
                         (en: "Maestro E2E suites; OTA updates via EAS.", ru: "E2E-тесты на Maestro; OTA-обновления через EAS."),
@@ -363,7 +364,8 @@
             ],
             web: "https://bibalove.expo.app",
             studio: "https://bibazavr.fyi",
-            status: (en: "App Store and Google Play: coming soon", ru: "App Store и Google Play: скоро"),
+            app_store: "https://apps.apple.com/app/id6824631820",
+            google_play: "https://play.google.com/store/apps/details?id=com.bibazavr.bibalove",
         ),
     ],
 
@@ -413,6 +415,8 @@
         demo: (en: "Demo", ru: "Демо"),
         open_web: (en: "Open the web version", ru: "Открыть веб-версию"),
         studio_page: (en: "Studio page", ru: "Страница студии"),
+        app_store: "App Store",
+        google_play: "Google Play",
         footer_note: (
             en: "This page is generated from a single RON file by a small Rust program.",
             ru: "Эта страница собрана из одного RON-файла небольшой программой на Rust.",

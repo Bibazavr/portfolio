@@ -763,16 +763,23 @@ fn spawn(
         Style::new(0.22).width(screen_size.x - 0.6).fit(),
         1.4,
     );
-    for (x, url, label) in [
-        (-2.4, &app.web, &p.ui.open_web),
-        (2.4, &app.studio, &p.ui.studio_page),
-    ] {
-        b.link(
-            url.to_string(),
-            label.clone(),
-            Vec2::new(x, -8.4),
-            Vec2::new(3.0, 1.2),
-        );
+    // Store pads in the front row, where the skater rolls in, once the app
+    // is in the stores; the web version and the studio behind them.
+    let pads = [
+        (-2.4, -6.8, app.app_store.as_ref(), &p.ui.app_store),
+        (2.4, -6.8, app.google_play.as_ref(), &p.ui.google_play),
+        (-2.4, -8.4, Some(&app.web), &p.ui.open_web),
+        (2.4, -8.4, Some(&app.studio), &p.ui.studio_page),
+    ];
+    for (x, z, url, label) in pads {
+        if let Some(url) = url {
+            b.link(
+                url.to_string(),
+                label.clone(),
+                Vec2::new(x, z),
+                Vec2::new(3.0, 1.2),
+            );
+        }
     }
     b.zone(Spot::Billboard, Vec2::new(0.0, -9.0), Vec2::new(8.0, 6.0));
 

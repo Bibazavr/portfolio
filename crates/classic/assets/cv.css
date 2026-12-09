@@ -1,0 +1,496 @@
+/* The printed CV: A4, the site's purples. Avenir Next ships with macOS and
+   Chrome embeds it as TrueType; the system font would come out as Type 3. */
+
+:root {
+	--ink: #19151f;
+	--muted: #625b6d;
+	--faint: #8d8697;
+	--line: #e6dff0;
+	--tint: #f4effb;
+	--deep: #4a1f82;
+	--accent: #6c3baa;
+	--light: #aa79eb;
+
+	--font: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+	--side: 15mm;
+}
+
+@page {
+	size: A4;
+	margin: 12mm 0 13mm;
+
+	/* Custom properties don't reach the page's margin boxes. */
+	@bottom-left {
+		padding-left: 15mm;
+		font: 6.5pt "Avenir Next", sans-serif;
+		color: #8d8697;
+	}
+
+	@bottom-right {
+		padding-right: 15mm;
+		font: 6.5pt "Avenir Next", sans-serif;
+		color: #8d8697;
+	}
+}
+
+/* The header bleeds off the top of the first page. */
+@page :first {
+	margin-top: 0;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+
+body {
+	margin: 0;
+	color: var(--ink);
+	font: 8.3pt/1.42 var(--font);
+	font-variant-numeric: lining-nums;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd {
+	margin: 0;
+	padding: 0;
+}
+
+ul,
+ol {
+	list-style: none;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* ---------- Header ---------- */
+
+.hero {
+	position: relative;
+	overflow: hidden;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	gap: 8mm;
+	align-items: end;
+	padding: 13mm var(--side) 9mm;
+	background: linear-gradient(118deg, #3f1873 0%, var(--accent) 52%, var(--light) 100%);
+	color: #fff;
+}
+
+/* Two soft rings, echoing the studio's logo. */
+.hero::before,
+.hero::after {
+	content: "";
+	position: absolute;
+	border-radius: 50%;
+	border: 9mm solid rgb(255 255 255 / 0.07);
+}
+
+.hero::before {
+	width: 82mm;
+	height: 82mm;
+	right: -22mm;
+	top: -38mm;
+}
+
+.hero::after {
+	width: 40mm;
+	height: 40mm;
+	right: 52mm;
+	bottom: -26mm;
+	border-width: 5mm;
+	border-color: rgb(255 255 255 / 0.06);
+}
+
+.hero > * {
+	position: relative;
+}
+
+.handle {
+	font-size: 7pt;
+	font-weight: 600;
+	letter-spacing: 0.32em;
+	text-transform: uppercase;
+	color: rgb(255 255 255 / 0.7);
+}
+
+h1 {
+	margin: 1.5mm 0 1.8mm;
+	font-size: 31pt;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.015em;
+}
+
+.title {
+	font-size: 12.5pt;
+	font-weight: 500;
+	color: #f1e8ff;
+}
+
+.location {
+	margin-top: 0.8mm;
+	font-size: 8.5pt;
+	color: rgb(255 255 255 / 0.75);
+}
+
+.contact {
+	text-align: right;
+	font-size: 7.8pt;
+	font-weight: 500;
+	line-height: 1.75;
+}
+
+.contact li:first-child {
+	font-weight: 600;
+}
+
+/* ---------- Body ---------- */
+
+main {
+	padding: 0 var(--side);
+}
+
+h2 {
+	display: flex;
+	align-items: center;
+	gap: 2.5mm;
+	margin-bottom: 2.6mm;
+	font-size: 7.4pt;
+	font-weight: 700;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--accent);
+	white-space: nowrap;
+	break-after: avoid;
+}
+
+h2::after {
+	content: "";
+	flex: 1;
+	height: 0.25mm;
+	background: var(--line);
+}
+
+.when {
+	font-size: 7.2pt;
+	color: var(--faint);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.intro {
+	padding-top: 6.5mm;
+}
+
+.summary {
+	margin-bottom: 5.5mm;
+	font-size: 10pt;
+	line-height: 1.5;
+	color: #2b2433;
+}
+
+.highlights {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 3mm;
+}
+
+.highlights li {
+	padding: 3mm 3.2mm 3.4mm;
+	border-radius: 2.6mm;
+	background: var(--tint);
+	border-top: 0.7mm solid var(--light);
+}
+
+.num {
+	display: block;
+	font-size: 13pt;
+	font-weight: 700;
+	line-height: 1;
+	color: var(--light);
+}
+
+.highlights h3 {
+	margin: 1.6mm 0 1mm;
+	font-size: 8.4pt;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.highlights p {
+	font-size: 7.4pt;
+	line-height: 1.38;
+	color: var(--muted);
+}
+
+.columns {
+	display: grid;
+	grid-template-columns: 1fr 57mm;
+	gap: 8mm;
+	margin-top: 6mm;
+}
+
+/* ---------- Experience: a timeline ---------- */
+
+.job {
+	position: relative;
+	padding: 0 0 4mm 5mm;
+	border-left: 0.3mm solid var(--line);
+	margin-left: 1.2mm;
+}
+
+.job:last-child {
+	padding-bottom: 0;
+}
+
+.job::before {
+	content: "";
+	position: absolute;
+	left: -1.55mm;
+	top: 0.9mm;
+	width: 2.8mm;
+	height: 2.8mm;
+	border-radius: 50%;
+	background: linear-gradient(135deg, var(--deep), var(--light));
+	box-shadow: 0 0 0 0.8mm #fff;
+}
+
+.job-head {
+	break-after: avoid;
+}
+
+.job-head h3 {
+	font-size: 10.5pt;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.company {
+	font-weight: 600;
+	color: var(--accent);
+}
+
+.job-head .when {
+	margin-top: 0.3mm;
+}
+
+.job > .points {
+	margin-top: 1.4mm;
+}
+
+.project {
+	margin-top: 2.6mm;
+	break-inside: avoid;
+}
+
+.project-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.6mm 1.6mm;
+}
+
+.project-head h4 {
+	font-size: 8.9pt;
+	font-weight: 600;
+}
+
+.project-head .when {
+	margin-left: auto;
+}
+
+.badge {
+	padding: 0.25mm 1.4mm 0.15mm;
+	border-radius: 1mm;
+	background: var(--tint);
+	color: var(--deep);
+	font-size: 5.9pt;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.project-summary {
+	margin-top: 0.5mm;
+	color: var(--muted);
+}
+
+.points {
+	margin-top: 0.6mm;
+}
+
+.points li {
+	position: relative;
+	padding-left: 3.2mm;
+}
+
+.points li + li {
+	margin-top: 0.25mm;
+}
+
+.points li::before {
+	content: "";
+	position: absolute;
+	left: 0.3mm;
+	top: 0.68em;
+	width: 1.5mm;
+	height: 0.32mm;
+	border-radius: 0.2mm;
+	background: var(--light);
+}
+
+/* ---------- Sidebar ---------- */
+
+aside {
+	font-size: 7.5pt;
+	line-height: 1.4;
+}
+
+aside section + section {
+	margin-top: 5mm;
+}
+
+aside h3 {
+	font-size: 7.9pt;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.app {
+	display: grid;
+	grid-template-columns: 10mm 1fr;
+	gap: 2.6mm;
+	align-items: center;
+}
+
+.app img {
+	width: 10mm;
+	height: 10mm;
+	border-radius: 2.4mm;
+}
+
+.app h3 {
+	font-size: 9.5pt;
+	font-weight: 700;
+}
+
+.app p {
+	color: var(--muted);
+}
+
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.2mm;
+	margin-top: 2mm;
+}
+
+.links a {
+	padding: 0.5mm 2mm 0.4mm;
+	border-radius: 1.2mm;
+	background: var(--accent);
+	color: #fff;
+	font-size: 6.8pt;
+	font-weight: 600;
+}
+
+.links a:last-child {
+	background: var(--tint);
+	color: var(--deep);
+}
+
+.skill-group {
+	break-inside: avoid;
+}
+
+.skill-group + .skill-group {
+	margin-top: 2.2mm;
+}
+
+.skill-group h3 {
+	margin-bottom: 0.4mm;
+	color: var(--deep);
+}
+
+.skill-group li {
+	display: inline;
+	color: #3b3444;
+}
+
+/* The dot ends the item before it, so a line never starts with one. */
+.skill-group li:not(:last-child)::after {
+	content: "\a0·";
+	margin-right: 0.6mm;
+	color: var(--light);
+	font-weight: 700;
+}
+
+.repo + .repo {
+	margin-top: 2.2mm;
+}
+
+.repo {
+	break-inside: avoid;
+}
+
+.repo p {
+	color: var(--muted);
+}
+
+.repo .when {
+	margin-top: 0.2mm;
+	white-space: normal;
+}
+
+/* Education and the fun facts, side by side under the jobs. */
+.after-jobs {
+	display: grid;
+	grid-template-columns: 1.3fr 1fr;
+	gap: 6mm;
+	margin-top: 5mm;
+	break-inside: avoid;
+}
+
+.school h3 {
+	font-size: 8.9pt;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.school p {
+	margin-top: 0.4mm;
+	color: var(--muted);
+}
+
+.facts div + div {
+	margin-top: 0.6mm;
+}
+
+.facts dt {
+	display: inline;
+	color: var(--muted);
+}
+
+.facts dt::after {
+	content: ": ";
+}
+
+.facts dd {
+	display: inline;
+	font-weight: 600;
+}

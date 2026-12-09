@@ -187,8 +187,9 @@ pub struct Portfolio {
 pub struct Site {
     /// Public origin, without a trailing slash.
     pub url: Url,
-    /// CV download, relative to the site root.
-    pub cv: String,
+    /// CV download in each language, relative to the site root. Printed from
+    /// this file with `cargo run -p classic -- --cv`; see the README.
+    pub cv: Text,
     /// Social preview image, relative to the site root.
     pub og_image: String,
     /// Cloudflare Web Analytics beacon token; no analytics without one.
@@ -315,6 +316,9 @@ pub struct App {
     pub features: Vec<Text>,
     pub web: Url,
     pub studio: Url,
+    /// Store listings, once the app is in the stores.
+    pub app_store: Option<Url>,
+    pub google_play: Option<Url>,
     /// Availability note, e.g. while the app isn't in the stores yet.
     pub status: Option<Text>,
 }
@@ -377,6 +381,8 @@ pub struct Ui {
     pub demo: Text,
     pub open_web: Text,
     pub studio_page: Text,
+    pub app_store: Text,
+    pub google_play: Text,
     pub footer_note: Text,
     pub not_found_title: Text,
     pub not_found_body: Text,

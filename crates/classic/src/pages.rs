@@ -1,7 +1,7 @@
 use askama::Template;
 use content::{
     CareerStop, Education, Job, Lang, Link, LinkKind, Month, Portfolio, Project, ProjectKind, Repo,
-    Spot, Stats, Text,
+    Spot, Stats, Text, Url,
 };
 use serde_json::json;
 
@@ -369,13 +369,13 @@ impl<'a> PlazaShell<'a> {
         p: &'a Portfolio,
         builds: Vec<(&'static str, u64)>,
         version: String,
-        cv: Option<&'a str>,
+        cv: impl Fn(Lang) -> Option<&'a str>,
         stats: Option<&'a Stats>,
         og_image: Option<&'a str>,
     ) -> askama::Result<Self> {
         let panels = Lang::ALL
             .iter()
-            .map(|&lang| Panels::new(p, lang, cv, stats).render())
+            .map(|&lang| Panels::new(p, lang, cv(lang), stats).render())
             .collect::<askama::Result<String>>()?;
         Ok(Self {
             p,
@@ -487,4 +487,50 @@ pub fn sitemap(site_url: &str, plaza: bool) -> String {
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\
          <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">{urls}\n</urlset>\n"
     )
+}
+
+/// The CV in one language: an A4 page that headless Chrome prints to PDF.
+#[derive(Template)]
+#[template(path = "cv.html")]
+pub struct CvPage<'a> {
+    p: &'a Portfolio,
+    lang: Lang,
+    fmt: Fmt<'a>,
+    style: &'static str,
+    /// `file://` URL of `static/`, so the page finds the app icons.
+    base: &'a str,
+}
+
+impl<'a> CvPage<'a> {
+    pub fn new(p: &'a Portfolio, lang: Lang, stats: Option<&'a Stats>, base: &'a str) -> Self {
+        Self {
+            p,
+            lang,
+            fmt: Fmt::new(p, lang, stats),
+            style: include_str!("../assets/cv.css"),
+            base,
+        }
+    }
+
+    fn t(&self, text: &'a Text) -> &'a str {
+        text.get(self.lang)
+    }
+
+    /// "github.com/Bibazavr" for "https://github.com/Bibazavr/".
+    fn short(&self, url: &Url) -> String {
+        let url = url.as_str();
+        let url = url.split_once("://").map_or(url, |(_, rest)| rest);
+        let url = url.strip_prefix("www.").unwrap_or(url);
+        url.trim_end_matches('/').to_owned()
+    }
+
+    /// The running footer, which CSS can only take as a string.
+    fn page_css(&self) -> String {
+        let name = self.t(&self.p.identity.name).replace(['"', '\\'], "");
+        let site = self.short(&self.p.site.url);
+        format!(
+            "@page {{ @bottom-left {{ content: \"{name} · {site}\"; }} \
+             @bottom-right {{ content: counter(page) \" / \" counter(pages); }} }}"
+        )
+    }
 }

@@ -2,12 +2,16 @@
 //! as the first argument: the classic résumé in every language, the 404 page,
 //! the sitemap and robots.txt, plus everything in `static/`. Run it after
 //! trunk has built the plaza into `dist/plaza/`, so `/` can load the plaza.
+//!
+//! With `--cv` it prints the CV PDFs into `static/` instead; see [`cv`].
 
+mod cv;
 mod pages;
 
 use std::{
     env,
     error::Error,
+    ffi::OsStr,
     fs,
     hash::{DefaultHasher, Hasher},
     io,
@@ -27,25 +31,35 @@ fn main() -> Result<(), Box<dyn Error>> {
         .ancestors()
         .nth(2)
         .expect("crate lives in <root>/crates/classic");
-    let out = env::args_os()
-        .nth(1)
-        .map(PathBuf::from)
-        .unwrap_or_else(|| root.join("dist"));
     let portfolio = content::load()?;
+    let stats = Stats::read(&root.join("content/stats.json")).unwrap_or_else(|e| {
+        eprintln!("warning: {e}; leaving the stats out");
+        None
+    });
+
+    let arg = env::args_os().nth(1);
+    if arg.as_deref() == Some(OsStr::new("--cv")) {
+        return cv::print(root, &portfolio, stats.as_ref());
+    }
+    let out = arg.map(PathBuf::from).unwrap_or_else(|| root.join("dist"));
     let site_url = portfolio.site.url.as_str();
 
     let static_dir = root.join("static");
     copy_dir(&static_dir, &out)?;
 
-    let cv = static_dir
-        .join(&portfolio.site.cv)
-        .is_file()
-        .then_some(portfolio.site.cv.as_str());
-    if cv.is_none() {
-        eprintln!(
-            "warning: static/{} is missing, so the CV link is hidden",
-            portfolio.site.cv
-        );
+    // Each language links its own CV, and hides the link until it's printed.
+    let cv = |lang: Lang| {
+        let path = portfolio.site.cv.get(lang);
+        static_dir.join(path).is_file().then_some(path)
+    };
+    for lang in Lang::ALL {
+        if cv(lang).is_none() {
+            eprintln!(
+                "warning: static/{} is missing, so the {} CV link is hidden",
+                portfolio.site.cv.get(lang),
+                lang.code()
+            );
+        }
     }
 
     let og_image = static_dir
@@ -59,11 +73,6 @@ fn main() -> Result<(), Box<dyn Error>> {
         );
     }
 
-    let stats = Stats::read(&root.join("content/stats.json")).unwrap_or_else(|e| {
-        eprintln!("warning: {e}; leaving the stats out");
-        None
-    });
-
     let builds = plaza_builds(&out)?;
     let plaza = !builds.is_empty();
 
@@ -74,7 +83,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             &ClassicPage::new(
                 &portfolio,
                 lang,
-                cv,
+                cv(lang),
                 plaza,
                 stats.as_ref(),
                 og_image.as_deref(),

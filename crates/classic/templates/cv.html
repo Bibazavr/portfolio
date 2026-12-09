@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="{{ lang.code() }}">
+<head>
+	<meta charset="utf-8">
+	<title>{{ self.t(p.identity.name) }} — {{ self.t(p.identity.title) }}</title>
+	<meta name="author" content="{{ self.t(p.identity.name) }}">
+	<meta name="description" content="{{ self.t(p.identity.summary) }}">
+	<base href="{{ base }}">
+	<style>{{ style|safe }}{{ self.page_css()|safe }}</style>
+</head>
+<body>
+	<header class="hero">
+		<div class="hero-main">
+			<p class="handle">{{ p.identity.handle }}</p>
+			<h1>{{ self.t(p.identity.name) }}</h1>
+			<p class="title">{{ self.t(p.identity.title) }}</p>
+			<p class="location">{{ self.t(p.identity.location) }}</p>
+		</div>
+		<ul class="contact">
+			<li><a href="mailto:{{ p.identity.email }}">{{ p.identity.email }}</a></li>
+			<li><a href="{{ p.site.url }}">{{ self.short(p.site.url) }}</a></li>
+			{%- for link in p.identity.links %}
+			<li><a href="{{ link.url }}">{{ self.short(link.url) }}</a></li>
+			{%- endfor %}
+		</ul>
+	</header>
+
+	<main>
+		<section class="intro">
+			<p class="summary">{{ self.t(p.identity.summary) }}</p>
+			<h2>{{ self.t(p.ui.highlights) }}</h2>
+			<ol class="highlights">
+				{%- for highlight in p.highlights %}
+				<li>
+					<span class="num">0{{ loop.index }}</span>
+					<h3>{{ self.t(highlight.title) }}</h3>
+					<p>{{ self.t(highlight.body) }}</p>
+				</li>
+				{%- endfor %}
+			</ol>
+		</section>
+
+		<div class="columns">
+			<section class="experience">
+				<h2>{{ self.t(p.ui.experience) }}</h2>
+				{%- for job in p.experience %}
+				<article class="job">
+					<header class="job-head">
+						<h3>{{ self.t(job.role) }}</h3>
+						<p class="when"><span class="company">{{ self.t(job.company) }}</span> · {{ fmt.job_period(job) }} · {{ self.t(job.location) }}</p>
+					</header>
+					{%- if !job.points.is_empty() %}
+					<ul class="points">
+						{%- for point in job.points %}
+						<li>{{ self.t(point) }}</li>
+						{%- endfor %}
+					</ul>
+					{%- endif %}
+					{%- for project in job.projects %}
+					<div class="project">
+						<div class="project-head">
+							<h4>{{ self.t(project.name) }}</h4>
+							{%- for badge in fmt.badges(project) %}
+							<span class="badge">{{ badge }}</span>
+							{%- endfor %}
+							{%- if let Some(period) = fmt.project_period(job, project) %}
+							<span class="when">{{ period }}</span>
+							{%- endif %}
+						</div>
+						{%- if let Some(summary) = project.summary %}
+						<p class="project-summary">{{ self.t(summary) }}</p>
+						{%- endif %}
+						{%- if !project.points.is_empty() %}
+						<ul class="points">
+							{%- for point in project.points %}
+							<li>{{ self.t(point) }}</li>
+							{%- endfor %}
+						</ul>
+						{%- endif %}
+					</div>
+					{%- endfor %}
+				</article>
+				{%- endfor %}
+
+				<div class="after-jobs">
+					<section>
+						<h2>{{ self.t(p.ui.education) }}</h2>
+						{%- for school in p.education %}
+						<div class="school">
+							<h3>{{ self.t(school.school) }}</h3>
+							<p>{{ self.t(school.degree) }}</p>
+							<p class="when">{{ fmt.education_period(school) }}</p>
+						</div>
+						{%- endfor %}
+					</section>
+
+					<section>
+						<h2>{{ self.t(p.ui.fun_facts) }}</h2>
+						<dl class="facts">
+							{%- for fact in p.identity.fun_facts %}
+							<div><dt>{{ self.t(fact.label) }}</dt><dd>{{ self.t(fact.value) }}</dd></div>
+							{%- endfor %}
+						</dl>
+					</section>
+				</div>
+			</section>
+
+			<aside>
+				<section>
+					<h2>{{ self.t(p.ui.apps) }}</h2>
+					{%- for app in p.apps %}
+					<div class="app">
+						<img src="{{ app.icon }}" alt="">
+						<div>
+							<h3>{{ app.name }}</h3>
+							<p>{{ self.t(app.tagline) }}</p>
+						</div>
+					</div>
+					<p class="links">
+						{%- if let Some(url) = app.app_store %}
+						<a href="{{ url }}">{{ self.t(p.ui.app_store) }}</a>
+						{%- endif %}
+						{%- if let Some(url) = app.google_play %}
+						<a href="{{ url }}">{{ self.t(p.ui.google_play) }}</a>
+						{%- endif %}
+						<a href="{{ app.web }}">{{ self.short(app.web) }}</a>
+					</p>
+					{%- endfor %}
+				</section>
+
+				<section>
+					<h2>{{ self.t(p.ui.skills) }}</h2>
+					{%- for group in p.skills %}
+					<div class="skill-group">
+						<h3>{{ self.t(group.name) }}</h3>
+						<ul>
+							{%- for item in group.items %}
+							<li>{{ self.t(item) }}</li>
+							{%- endfor %}
+						</ul>
+					</div>
+					{%- endfor %}
+				</section>
+
+				<section>
+					<h2>{{ self.t(p.ui.open_source) }}</h2>
+					{%- for repo in p.open_source %}
+					<div class="repo">
+						<h3><a href="{{ repo.url }}">{{ repo.name }}</a></h3>
+						<p>{{ self.t(repo.description) }}</p>
+						<p class="when">
+							{{ fmt.repo_language(repo) }}
+							{%- if let Some(numbers) = fmt.repo_numbers(repo) %} · {{ numbers }}{% endif %}
+						</p>
+					</div>
+					{%- endfor %}
+					{%- if let Some(solved) = fmt.leetcode_solved() %}
+					<div class="repo">
+						<h3>
+							{%- if let Some(url) = fmt.leetcode_url() %}<a href="{{ url }}">{{ solved }}</a>{% else %}{{ solved }}{% endif -%}
+						</h3>
+						{%- if let Some(details) = fmt.leetcode_details() %}
+						<p class="when">{{ details }}</p>
+						{%- endif %}
+					</div>
+					{%- endif %}
+				</section>
+
+			</aside>
+		</div>
+	</main>
+</body>
+</html>

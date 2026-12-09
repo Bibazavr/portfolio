@@ -13,7 +13,7 @@ Portfolio of Kirill Lebedev (Bibazavr), in two views built from one content file
 | `crates/content` | Serde model for `portfolio.ron`, shared by both views. Its tests check the file parses. |
 | `crates/plaza` | The Bevy plaza. `index.html` there is only a dev page for `trunk serve`. |
 | `crates/plaza/assets/models` | Models from Kenney's Mini Skate pack (CC0), with the palette texture recoloured to the studio purple. They're embedded in the WASM. |
-| `crates/classic` | Generates the classic page, the plaza's shell page at `/`, 404, sitemap and robots.txt. |
+| `crates/classic` | Generates the classic page, the plaza's shell page at `/`, 404, sitemap and robots.txt, and prints the CV. |
 | `static/` | Copied to the site root as-is: CNAME, favicon, CV, images. |
 | `build.sh` | Builds everything into `dist/`; CI runs the same steps. |
 | `.github/workflows/deploy.yml` | Builds both plaza renderers in parallel, then the site, and deploys to GitHub Pages. |
@@ -108,6 +108,20 @@ cargo run -p plaza -- --og-image /tmp/og.png
 ```bash
 sips -s format jpeg -s formatOptions 82 /tmp/og.png --out static/og.jpg
 ```
+
+## CV
+
+`static/cv/kirill-lebedev-cv.pdf` and `-ru.pdf` are printed from `portfolio.ron`, so redo them after
+changing the content. Each language's page links its own PDF.
+
+```bash
+cargo run -p classic -- --cv
+```
+
+Headless Chrome does the printing. Set `CHROME` to its binary if it isn't in the usual place. Run it
+on macOS: the CV uses Avenir Next, which ships with macOS. The PDFs are committed, so CI doesn't need
+Chrome. The command warns if a CV runs past 2 pages. The page is `crates/classic/templates/cv.html`
+with `crates/classic/assets/cv.css`.
 
 ## Analytics
 
